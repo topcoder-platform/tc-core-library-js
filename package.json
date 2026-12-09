@@ -9,10 +9,15 @@
     ".": {
       "types": "./dist/index.d.ts",
       "default": "./dist/index.js"
+    },
+    "./browser/session-connector": {
+      "types": "./browser/session-connector.d.ts",
+      "default": "./browser/session-connector.js"
     }
   },
   "files": [
     "dist",
+    "browser",
     "README.md",
     "MIGRATION.md"
   ],
