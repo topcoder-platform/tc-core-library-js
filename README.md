@@ -176,3 +176,16 @@ Deploy token issuance changes first: verified members must receive this claim.
 Already-issued tokens without it will be rejected and require a fresh login.
 Upgrade consumer dependency pins and lockfiles to this revision; updating this
 repository alone does not update services pinned to older releases.
+
+## Browser session renewal
+
+Browser clients can import the Accounts connector on its own. Create it once after the document body is available, using the trusted Accounts URL for that environment.
+
+```ts
+import createAccountsConnector from 'tc-core-library-js/browser/session-connector';
+
+const readSession = createAccountsConnector(accountsUrl, 'member-accounts');
+const bearer = await readSession();
+```
+
+The connector reads the shared `tcjwt` cookie and asks the hosted Accounts frame to renew it near expiry. Concurrent readers share the same request. A confirmed sign-out rejects with `LoginRequiredError`. Resource servers continue to verify the bearer on each request.
